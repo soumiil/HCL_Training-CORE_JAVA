@@ -1,4 +1,4 @@
-package com.java.learn.Lecture_1;
+package Lecture_1;
 
 public class TypeCasting {
     // Upcasting or Widening

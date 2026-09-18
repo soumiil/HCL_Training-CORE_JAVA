@@ -2,7 +2,7 @@ package Lecture_2.Assignments;
 
 import java.util.Scanner;
 
-public class Assignment_1 {
+public class Q0 {
     public static void main(String[] args) {
         String username = "admin";
         String password = "soumil";

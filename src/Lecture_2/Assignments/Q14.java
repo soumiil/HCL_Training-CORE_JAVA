@@ -13,7 +13,6 @@ public class Q14 {
         for(int i=0; i < n; i++) {
             System.out.println(first);
             System.out.println(second);
-            int third = second+first;
         }
     }
 }

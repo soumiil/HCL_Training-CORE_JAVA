@@ -19,6 +19,7 @@ public class Inheritance_OOPs {
         smartDog.display();
         smartDog.bark();
         smartDog.run();
+        smartDog.sayHello();
     }
 }
 
@@ -69,10 +70,15 @@ class CatInheritance extends AnimalInheritance {
 
 interface Pet {
     void run();
+
 }
 
 interface AnimalBehavior {
     void bark();
+
+    default void sayHello() {
+        System.out.println("Hello from AnimalBehaviour Interface");
+    }
 }
 
 class SmartDogInheritance extends AnimalInheritance implements Pet, AnimalBehavior {

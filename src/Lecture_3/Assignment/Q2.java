@@ -2,20 +2,20 @@ package Lecture_3.Assignment;
 
 public class Q2 {
     public static void main(String[] args) {
-        Student st1 = new Student("Soumil", 20, "JAVA", 100);
-        Student st2 = new Student("Rohan", 25, "JAVA Full stack", 90);
+        Student2 st1 = new Student2("Soumil", 20, "JAVA", 100);
+        Student2 st2 = new Student2("Rohan", 25, "JAVA Full stack", 90);
         st1.display();
         st2.display();
     }
 }
 
-class Student {
+class Student2 {
     String name;
     int rollNumber;
     String course;
     double marks;
 
-    Student(String name, int rollNumber, String course, double marks) {
+    Student2(String name, int rollNumber, String course, double marks) {
         this.name = name;
         this.marks = marks;
         this.rollNumber = rollNumber;

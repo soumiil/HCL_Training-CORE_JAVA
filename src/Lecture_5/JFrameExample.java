@@ -1,30 +1,95 @@
 package Lecture_5;
 
-import javax.swing.JCheckBox;
+import java.awt.BasicStroke;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.geom.AffineTransform;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JToggleButton;
+import javax.swing.Timer;
 
 public class JFrameExample {
     public static void main(String[] args) {
+        JFrame frame = new JFrame("Rotating Fan");
+        FanPanel fanPanel = new FanPanel();
+        JToggleButton powerButton = new JToggleButton("Fan: OFF");
 
-        JFrame frame = new JFrame();
+        Timer rotationTimer = new Timer(30, event -> {
+            fanPanel.rotate();
+            fanPanel.repaint();
+        });
 
-        JLabel label = new JLabel("---Select Option");
-        label.setBounds(100, 120, 80, 50);
-        frame.add(label);
+        powerButton.addActionListener(event -> {
+            boolean isOn = powerButton.isSelected();
+            powerButton.setText(isOn ? "Fan: ON" : "Fan: OFF");
+            if (isOn) {
+                rotationTimer.start();
+            } else {
+                rotationTimer.stop();
+            }
+        });
 
-        JCheckBox c1 = new JCheckBox("--Option1--");
-        c1.setBounds(100, 180, 80, 50);
-        JCheckBox c2 = new JCheckBox("--Option2--");
-        c2.setBounds(100, 120, 130, 50);
-        JCheckBox c3 = new JCheckBox("--Option3--");
-        c3.setBounds(100, 120, 180, 50);
-        frame.add(c1);
-        frame.add(c2);
-        frame.add(c3);
+        JPanel controls = new JPanel();
+        controls.add(new JLabel("Power"));
+        controls.add(powerButton);
 
-        frame.setSize(400, 700);
-        frame.setLayout(null);
+        frame.add(fanPanel, BorderLayout.CENTER);
+        frame.add(controls, BorderLayout.SOUTH);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(500, 500);
+        frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+    }
+
+    private static class FanPanel extends JPanel {
+        private double angle;
+
+        FanPanel() {
+            setBackground(new Color(235, 241, 245));
+            setPreferredSize(new Dimension(500, 420));
+        }
+
+        void rotate() {
+            angle += Math.PI / 18;
+            if (angle >= Math.PI * 2) {
+                angle -= Math.PI * 2;
+            }
+        }
+
+        @Override
+        protected void paintComponent(Graphics graphics) {
+            super.paintComponent(graphics);
+            Graphics2D g = (Graphics2D) graphics.create();
+            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+            int centerX = getWidth() / 2;
+            int centerY = getHeight() / 2 - 20;
+            int radius = Math.min(getWidth(), getHeight()) / 3;
+
+            g.setColor(Color.WHITE);
+            g.fillOval(centerX - radius, centerY - radius, radius * 2, radius * 2);
+            g.setColor(new Color(50, 70, 82));
+            g.setStroke(new BasicStroke(4));
+            g.drawOval(centerX - radius, centerY - radius, radius * 2, radius * 2);
+
+            AffineTransform original = g.getTransform();
+            g.rotate(angle, centerX, centerY);
+            g.setColor(new Color(53, 145, 180));
+            for (int blade = 0; blade < 4; blade++) {
+                g.rotate(Math.PI / 2, centerX, centerY);
+                g.fillRoundRect(centerX - 14, centerY - radius + 22, 28, radius - 28, 14, 14);
+            }
+            g.setTransform(original);
+
+            g.setColor(new Color(35, 54, 64));
+            g.fillOval(centerX - 18, centerY - 18, 36, 36);
+            g.dispose();
+        }
     }
 }

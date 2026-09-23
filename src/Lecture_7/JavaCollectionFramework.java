@@ -1,6 +1,4 @@
 package Lecture_7;
-
-import java.lang.reflect.Array;
 import java.util.*;
 
 public class JavaCollectionFramework {

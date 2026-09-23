@@ -1,5 +1,6 @@
 package Lecture_7;
 
+import java.lang.reflect.Array;
 import java.util.*;
 
 public class JavaCollectionFramework {
@@ -65,9 +66,9 @@ public class JavaCollectionFramework {
         pq.offer(1);
         System.out.println("PriorityQueue: " + pq);
 
+        Queue<Integer> qu = new ArrayDeque<>(3);
+        qu.add(1); // throws exception (IllegalStateException) if queue is full
+        qu.offer(2); // return boolean false if queue is full and element cannot be added
+
     }
 }
-
-/**
- * 
- */

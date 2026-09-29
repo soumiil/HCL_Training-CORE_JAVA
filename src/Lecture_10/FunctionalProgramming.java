@@ -1,9 +1,7 @@
 package Lecture_10;
 
-import java.util.Scanner;
-import java.util.function.DoubleSupplier;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
+import java.util.*;
+import java.util.function.*;
 
 public class FunctionalProgramming {
     public static void main(String[] args) {
@@ -31,7 +29,7 @@ public class FunctionalProgramming {
 
         GreatestNumber maxOf2Nums = (a, b) -> System.out.println(Math.max(a, b));
         maxOf2Nums.maximum(10, 20);
-        
+
         PrintEvenOrOdd p3 = (x) -> {
             if (x % 2 == 0) {
                 System.out.println(x + " is Even");
@@ -45,7 +43,26 @@ public class FunctionalProgramming {
             int x = sc.nextInt();
             p3.printEvenOrOdd(x);
         }
+
+        Function<Integer, Integer> square = (x) -> x * x;
+        System.out.println("Function interface: " + square.apply(10));
+
+        Consumer<Integer> consume = (x) -> System.out.println("Consumer: " + x);
+        consume.accept(10);
+
+        Supplier<String> supplier = () -> "Supplier: Hello";
+        System.out.println(supplier.get());
+
+        Calculator c = (a, b) -> a + b;
+        System.out.println("Calculator functional interface: " + (c.calculate(10, 20)));
+        c = (a, b) -> a * b;
+        System.out.println("Calculator functional interface: " + (c.calculate(10, 20)));
     }
+}
+
+@FunctionalInterface
+interface Calculator {
+    int calculate(int x, int y);
 }
 
 @FunctionalInterface
@@ -107,4 +124,9 @@ class CheckOdd implements Predicate<Integer> {
  * Primitive Functional Interface
  * - Most use primitive functional interfaces are: int (+short, +byte), long,
  * double (+float)
+ * 
+ * 
+ * Method reference:
+ * it is a compact, shorthand syntax used to point directly
+ * to an existing method without executing it.
  */

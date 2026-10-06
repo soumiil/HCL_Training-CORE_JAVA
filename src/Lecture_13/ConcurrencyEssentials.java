@@ -28,19 +28,19 @@ public class ConcurrencyEssentials {
     }
 }
 
-/**
- * Concurrency Essentials
- * 
- * 1. Multithreading
- * We are creating multiple threads and assigning them multiple
- * task.
- * 
- * CONTEXT SWITCHING:
- * It is a process when the cpu pauses the process of the
- * execution of one thread and switches to another thread,
- * saving the current thread execution state and restoring 
- * the next thread state.
- * 
- * EXECUTOR FRAMEWORK
- * 
+/*
+  Concurrency Essentials
+
+  1. Multithreading
+  We are creating multiple threads and assigning them multiple
+  task.
+
+  CONTEXT SWITCHING:
+  It is a process when the cpu pauses the process of the
+  execution of one thread and switches to another thread,
+  saving the current thread execution state and restoring
+  the next thread state.
+
+  EXECUTOR FRAMEWORK
+
  */

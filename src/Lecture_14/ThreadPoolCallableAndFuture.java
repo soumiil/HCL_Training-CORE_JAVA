@@ -1,0 +1,43 @@
+package Lecture_14;
+
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+public class ThreadPoolCallableAndFuture {
+    public static void main(String[] args) {
+        ExecutorService executor = Executors.newFixedThreadPool(3);
+
+        Callable<Integer> task1 = () -> {
+            Thread.sleep(2000);
+            return 10;
+        };
+
+        Callable<Integer> task2 = () -> {
+            Thread.sleep(1000);
+            return 10;
+        };
+
+        Callable<Integer> task3 = () -> {
+            Thread.sleep(10000);
+            return 30;
+        };
+
+        Future<Integer> f1 = executor.submit(task1);
+        Future<Integer> f2 = executor.submit(task2);
+        Future<Integer> f3 = executor.submit(task3);
+
+        
+        try {
+            System.out.println("Result 1: " + f1.get());
+            System.out.println("Result 2: " + f2.get());
+            System.out.println("Result 3: " + f3.get());
+        } catch(InterruptedException | ExecutionException e) {
+            e.getMessage();
+        }
+
+        executor.shutdown();
+    }
+}

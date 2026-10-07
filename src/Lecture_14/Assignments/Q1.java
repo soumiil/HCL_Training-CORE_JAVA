@@ -1,7 +1,7 @@
 package Lecture_14.Assignments;
 
-import java.util.HashMap;
-import java.util.Map;
+// import java.util.HashMap;
+// import java.util.Map;
 import java.util.Scanner;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
@@ -14,7 +14,7 @@ public class Q1 {
         System.out.print("Enter the employee's monthly salary: ");
         int n = 12;
         Double monthlySalary = 0.0;
-        Map<Integer, Double> mp = new HashMap<>();
+        // Map<Integer, Double> mp = new HashMap<>();
         Scanner scanner = new Scanner(System.in);
         ExecutorService executor = Executors.newSingleThreadExecutor();
         Callable<Double> task;
